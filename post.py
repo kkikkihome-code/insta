@@ -108,8 +108,12 @@ def post_reel(ep, ig):
     url = f"https://raw.githubusercontent.com/{os.environ['GITHUB_REPOSITORY']}/" \
           f"{os.environ.get('GITHUB_REF_NAME', 'main')}/reels/{ep}.mp4"
     print(f"릴스 {ep}: {url}")
+    extra = {}
+    thumb = os.path.join(HERE, "reels", f"{ep}.thumb")      # 있으면 커버 프레임 위치(밀리초)
+    if os.path.exists(thumb):
+        extra["thumb_offset"] = open(thumb, encoding="utf-8").read().strip()
     cid = call("POST", f"{ig}/media", media_type="REELS", video_url=url, caption=caption,
-               share_to_feed="false")["id"]
+               share_to_feed="false", **extra)["id"]
     wait_ready(cid)
     print("릴스 게시 완료:", publish(ig, cid, caption, strict=False))
 

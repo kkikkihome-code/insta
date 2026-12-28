@@ -43,6 +43,7 @@
   "r2find",
   "r2note",
   "r2call",
-  "r2callw"
+  "r2callw",
+  "r2trash"
  ]
 }
